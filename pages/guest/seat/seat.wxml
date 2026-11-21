@@ -1,0 +1,40 @@
+<view class="container" style="padding-bottom:180rpx">
+  <view class="heading">
+    <view class="en">Pick your seat</view>
+    <view class="zh">选择座位</view>
+    <view class="sub">每个座位对应同号豆柜，提交图纸后从该柜扣减豆子</view>
+  </view>
+
+  <view class="hall card frame">
+    <view class="hall-row">
+      <view class="grid">
+        <view
+          wx:for="{{leftGrid}}" wx:key="*this"
+          class="seat {{selected === item ? 'on' : ''}}"
+          data-seat="{{item}}" bindtap="pick">
+          <view class="seat-no">{{item}}</view>
+          <view class="seat-cab">{{item}}号柜</view>
+        </view>
+      </view>
+
+      <view class="aisle"><view class="aisle-text"><view>过</view><view>道</view></view></view>
+
+      <view class="grid">
+        <view
+          wx:for="{{rightGrid}}" wx:key="*this"
+          class="seat {{selected === item ? 'on' : ''}}"
+          data-seat="{{item}}" bindtap="pick">
+          <view class="seat-no">{{item}}</view>
+          <view class="seat-cab">{{item}}号柜</view>
+        </view>
+      </view>
+    </view>
+    <view class="door"><text class="script door-en">Entrance</text> 入口</view>
+  </view>
+</view>
+
+<view class="footer">
+  <view class="btn {{selected ? '' : 'disabled'}}" bindtap="confirm">
+    {{selected ? '确认入座 ' + selected + ' 号' : '请选择座位'}}
+  </view>
+</view>

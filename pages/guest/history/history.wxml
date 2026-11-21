@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="topbar row between">
+    <view class="row">
+      <view class="seat-badge">No.{{seat}} <text class="seat-zh">号桌</text></view>
+      <view class="link" bindtap="changeSeat">换座</view>
+    </view>
+    <view class="plus" bindtap="upload">＋</view>
+  </view>
+
+  <view class="card frame summary" wx:if="{{summary}}">
+    <view class="heading small">
+      <view class="en">Cabinet No.{{seat}}</view>
+      <view class="zh">{{seat}}号柜 · 豆子余量</view>
+      <view class="sub">Mard 211 色</view>
+    </view>
+    <view class="bar"><view class="bar-in" style="width:{{summary.percent}}%"></view></view>
+    <view class="row line">
+      <text class="line-label">总数</text><view class="leader"></view><text class="line-val">{{summary.totalText}} 颗</text>
+    </view>
+    <view class="row line">
+      <text class="line-label">剩余</text><view class="leader"></view><text class="line-val accent">{{summary.remainingText}} 颗</text>
+    </view>
+    <view class="row line">
+      <text class="line-label">已用</text><view class="leader"></view><text class="line-val">{{summary.usedText}} 颗</text>
+    </view>
+  </view>
+
+  <view class="heading small left sec">
+    <view class="en">My drawings</view>
+    <view class="zh">历史图纸</view>
+  </view>
+
+  <view wx:if="{{!orders.length}}" class="card empty" bindtap="upload">
+    <view class="row" style="justify-content:center;gap:12rpx">
+      <view class="bead" style="background:#E8B4BB"></view>
+      <view class="bead" style="background:#F0C9CD"></view>
+      <view class="bead" style="background:#C98F97"></view>
+    </view>
+    <view style="margin-top:20rpx">还没有图纸，点右上角 ＋ 上传</view>
+  </view>
+
+  <view class="card order" wx:for="{{orders}}" wx:key="id">
+    <view class="row">
+      <image class="thumb" src="{{item.image}}" mode="aspectFill" data-url="{{item.image}}" bindtap="preview" />
+      <view class="info">
+        <view class="row between">
+          <view class="ironing">{{item.ironing.name}}</view>
+          <view class="subtitle">{{item.timeText}}</view>
+        </view>
+        <view class="subtitle" style="margin-top:8rpx">{{item.colors.length}} 种颜色 · 共 {{item.total}} 颗</view>
+        <view class="mini-swatches">
+          <view wx:for="{{item.swatches}}" wx:for-item="hex" wx:key="index" class="mini" style="background:{{hex}}"></view>
+        </view>
+      </view>
+    </view>
+    <view class="toggle" data-id="{{item.id}}" bindtap="toggle">
+      {{expandedId === item.id ? '收起用量' : '查看各色号用量'}}<text class="caret">{{expandedId === item.id ? '︿' : '﹀'}}</text>
+    </view>
+    <view wx:if="{{expandedId === item.id}}" class="colors">
+      <view class="color" wx:for="{{item.colors}}" wx:for-item="c" wx:key="code">
+        <view class="swatch" style="background:{{c.hex}}"></view>
+        <text class="code">{{c.code}}</text>
+        <text class="cnt">×{{c.count}}</text>
+      </view>
+    </view>
+  </view>
+</view>

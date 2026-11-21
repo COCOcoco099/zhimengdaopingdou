@@ -1,0 +1,27 @@
+<view wx:if="{{show}}" class="mask" catchtouchmove="noop">
+  <view class="dialog card frame">
+    <view class="heading small">
+      <view class="en">Store rules</view>
+      <view class="zh">店 规</view>
+    </view>
+    <scroll-view scroll-y class="body">
+      <view class="rule" wx:for="{{rules}}" wx:key="index">
+        <text class="num">{{index < 9 ? '0' + (index + 1) : index + 1}}</text>
+        <text class="text">{{item}}</text>
+      </view>
+    </scroll-view>
+    <view wx:if="{{!viewOnly}}" class="agree" bindtap="toggleAgree">
+      <view class="check {{agreed ? 'on' : ''}}">{{agreed ? '✓' : ''}}</view>
+      <text>我已阅读并同意以上店规</text>
+    </view>
+    <view class="actions">
+      <block wx:if="{{viewOnly}}">
+        <view class="act btn" bindtap="onConfirm">我知道了</view>
+      </block>
+      <block wx:else>
+        <view class="act btn line" bindtap="onCancel">返回</view>
+        <view class="act btn {{agreed ? '' : 'disabled'}}" bindtap="onConfirm">开始拼豆</view>
+      </block>
+    </view>
+  </view>
+</view>

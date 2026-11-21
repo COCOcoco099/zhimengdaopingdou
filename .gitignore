@@ -1,0 +1,13 @@
+# 微信开发者工具的本机私有配置
+project.private.config.json
+
+# Claude Code 本机设置
+.claude/settings.local.json
+
+# 依赖
+node_modules/
+miniprogram_npm/
+
+# 系统与日志
+.DS_Store
+*.log

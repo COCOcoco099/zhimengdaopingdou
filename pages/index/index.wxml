@@ -1,0 +1,62 @@
+<view class="container home">
+  <view class="heading">
+    <image class="bow" src="/images/bow.svg" />
+    <view class="en">{{shop.script}}</view>
+    <view class="hero-sub script">Little bead studio · handmade with love</view>
+    <view class="zh hero-name">{{shop.name}}</view>
+  </view>
+
+  <view class="big-row">
+    <view class="tile" bindtap="enterGuest">
+      <image class="art-big" src="/images/art-guest.svg" mode="aspectFit" />
+      <view class="t-en">Bead making</view>
+      <view class="t-zh">我是客人</view>
+    </view>
+    <view class="vline"></view>
+    <view class="tile" bindtap="enterOwner">
+      <image class="art-big" src="/images/art-owner.svg" mode="aspectFit" />
+      <view class="t-en">Shop owner</view>
+      <view class="t-zh">店主管理</view>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <view class="small-row">
+    <view class="tile" bindtap="viewRules">
+      <image class="art-small" src="/images/art-rules.svg" mode="aspectFit" />
+      <view class="t-en">Store rules</view>
+      <view class="t-zh">店规须知</view>
+    </view>
+    <view class="tile" bindtap="enterGuest">
+      <image class="art-small" src="/images/art-seat.svg" mode="aspectFit" />
+      <view class="t-en">Pick a seat</view>
+      <view class="t-zh">选座拼豆</view>
+    </view>
+    <view class="tile" bindtap="enterInventory">
+      <image class="art-small" src="/images/art-jars.svg" mode="aspectFit" />
+      <view class="t-en">Inventory</view>
+      <view class="t-zh">豆柜库存</view>
+    </view>
+  </view>
+
+  <view class="cta">
+    <view class="pill" bindtap="enterGuest">立即入座<text class="arrow">›</text></view>
+  </view>
+
+  <view class="hours">
+    <view class="hours-text">
+      <view class="h-en">Opening hours</view>
+      <view class="h-zh">营业时间</view>
+      <view class="h-sub script">Come and make something cute</view>
+      <view class="h-days">{{shop.days}}</view>
+      <view class="h-time">{{shop.time}}</view>
+      <view class="pill small" bindtap="viewRules">查看店规<text class="arrow">›</text></view>
+    </view>
+    <view class="photo">
+      <image class="photo-img" src="/images/art-bow.svg" mode="aspectFill" />
+    </view>
+  </view>
+</view>
+
+<rules-modal show="{{showRules}}" viewOnly="{{rulesViewOnly}}" bind:confirm="onRulesConfirm" bind:cancel="onRulesCancel" />

@@ -1,0 +1,35 @@
+.hall { padding: 56rpx 28rpx 36rpx; }
+.hall-row { display: flex; align-items: stretch; justify-content: center; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12rpx;
+}
+.seat {
+  width: 124rpx;
+  height: 124rpx;
+  border: 1px solid var(--line-dark);
+  border-radius: 4rpx;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.seat.on { background: var(--accent); border-color: var(--accent); }
+.seat-no { font-family: var(--serif); font-size: 44rpx; color: var(--title); line-height: 1.1; }
+.seat-cab { font-size: 20rpx; color: var(--muted); margin-top: 6rpx; letter-spacing: 1rpx; }
+.seat.on .seat-no, .seat.on .seat-cab { color: #FFF9F7; }
+.aisle {
+  width: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 22rpx;
+  font-family: var(--serif);
+  background: repeating-linear-gradient(180deg, transparent 0 10rpx, var(--line-dark) 10rpx 16rpx) center / 1px 100% no-repeat;
+}
+.aisle-text { background: var(--paper); padding: 12rpx 0; line-height: 1.6; text-align: center; }
+.door { text-align: center; color: var(--title); font-family: var(--serif); font-size: 24rpx; letter-spacing: 4rpx; margin-top: 36rpx; }
+.door-en { font-size: 34rpx; letter-spacing: 0; margin-right: 6rpx; }

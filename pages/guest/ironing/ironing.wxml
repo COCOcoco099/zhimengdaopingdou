@@ -1,0 +1,48 @@
+<view class="container" style="padding-bottom:180rpx">
+  <view class="card frame result" wx:if="{{drawing}}">
+    <view class="row">
+      <image class="thumb" src="{{drawing.image}}" mode="aspectFill" />
+      <view style="flex:1;margin-left:26rpx">
+        <view class="r-en">AI result</view>
+        <view class="r-zh">识别结果</view>
+        <view class="subtitle" style="margin-top:12rpx">{{colors.length}} 种颜色 · 共 {{total}} 颗</view>
+        <view class="subtitle" style="margin-top:4rpx">提交后 {{seat}} 号柜剩余约 {{remainingAfterText}} 颗</view>
+        <view wx:if="{{shortCount}}" class="warn">{{shortCount}} 个色号柜内不足，请找店员补豆</view>
+      </view>
+    </view>
+
+    <view class="colors">
+      <block wx:for="{{colors}}" wx:key="code">
+        <view wx:if="{{showAll || index < 9}}" class="color {{item.short ? 'short' : ''}}">
+          <view class="swatch" style="background:{{item.hex}}"></view>
+          <view class="c-info">
+            <view class="code">{{item.code}} ×{{item.count}}</view>
+            <view class="have">柜内 {{item.have}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+    <view wx:if="{{colors.length > 9}}" class="more" bindtap="toggleAll">
+      {{showAll ? '收起' : '展开全部 ' + colors.length + ' 种'}}
+    </view>
+  </view>
+
+  <view class="heading small sec">
+    <view class="en">Ironing style</view>
+    <view class="zh">选择烫法</view>
+  </view>
+  <view class="methods">
+    <view
+      class="method {{selectedId === item.id ? 'on' : ''}}"
+      wx:for="{{methods}}" wx:key="id"
+      data-id="{{item.id}}" bindtap="pick">
+      <view class="m-no">No.{{index < 9 ? '0' + (index + 1) : index + 1}}</view>
+      <view class="m-name">{{item.name}}</view>
+      <view class="m-desc">{{item.desc}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="footer">
+  <view class="btn {{selectedId ? '' : 'disabled'}}" bindtap="submit">提 交</view>
+</view>

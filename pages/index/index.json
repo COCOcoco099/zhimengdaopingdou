@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "织梦岛",
+  "usingComponents": {
+    "rules-modal": "/components/rules-modal/rules-modal"
+  }
+}

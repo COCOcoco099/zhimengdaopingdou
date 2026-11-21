@@ -1,0 +1,130 @@
+/* 织梦岛主题：淡粉纸底 + 粉棕色文字 + 花体英文标题 + 宋体中文 + 细线 */
+page {
+  --bg: #FBF1F0;
+  --paper: #FFF9F7;
+  --ink: #7D565C;
+  --title: #8F5F67;
+  --muted: #B99A9E;
+  --line: #EDD6D6;
+  --line-dark: #D8B5B9;
+  --accent: #C3929A;
+  --accent-deep: #9C6971;
+  --accent-soft: #F8E8E7;
+  --red: #C8505F;
+  --red-soft: #FBE5E6;
+  --yellow: #B88624;
+  --yellow-soft: #FAF0DC;
+  --green: #8BA68F;
+
+  --serif: "Songti SC", "STSongti-SC-Regular", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --script: "Snell Roundhand", "Savoye LET", "Apple Chancery", cursive;
+
+  background: var(--bg) linear-gradient(180deg, #FCF5F3 0%, var(--bg) 40%, #F9ECEB 100%);
+  min-height: 100vh;
+  color: var(--ink);
+  font-size: 28rpx;
+  font-family: "PingFang SC", -apple-system, "Helvetica Neue", sans-serif;
+}
+
+.container { padding: 40rpx 40rpx 60rpx; box-sizing: border-box; }
+
+/* 花体英文 + 宋体中文 */
+.script { font-family: var(--script); color: var(--title); font-weight: 400; }
+.serif { font-family: var(--serif); }
+
+/* 标题组：英文花体在上，中文在下 */
+.heading { text-align: center; margin: 10rpx 0 36rpx; }
+.heading .en { font-family: var(--script); color: var(--title); font-size: 64rpx; line-height: 1.15; }
+.heading .zh { font-family: var(--serif); color: var(--title); font-size: 30rpx; letter-spacing: 8rpx; margin-top: 6rpx; }
+.heading .sub { font-size: 23rpx; color: var(--muted); margin-top: 14rpx; letter-spacing: 1rpx; }
+.heading.left { text-align: left; }
+.heading.small .en { font-size: 46rpx; }
+.heading.small .zh { font-size: 28rpx; }
+
+/* 卡片：纸色 + 一根发丝线，几乎直角 */
+.card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4rpx;
+  padding: 36rpx 34rpx;
+  margin: 0 0 28rpx;
+}
+/* 相框卡片：外细线 + 内细线 */
+.frame { outline: 1px solid var(--line); outline-offset: -14rpx; }
+
+.title { font-family: var(--serif); font-size: 34rpx; font-weight: 700; color: var(--title); letter-spacing: 2rpx; }
+.subtitle { font-size: 24rpx; color: var(--muted); }
+.muted { color: var(--muted); }
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+
+.divider { height: 1px; background: var(--line); margin: 36rpx 20rpx; }
+
+/* 价格表式的点线 */
+.leader {
+  flex: 1;
+  height: 0;
+  border-bottom: 2rpx dotted var(--line-dark);
+  margin: 0 16rpx;
+  transform: translateY(6rpx);
+}
+
+/* 按钮：实心细字 / 描边胶囊 */
+.btn {
+  background: var(--accent);
+  color: #FFF9F7;
+  border-radius: 999rpx;
+  font-family: var(--serif);
+  font-size: 30rpx;
+  letter-spacing: 8rpx;
+  padding: 24rpx 0;
+  text-align: center;
+}
+.btn.disabled { background: #E4CFD1; }
+.btn.line { background: transparent; color: var(--title); border: 1px solid var(--accent); padding: 22rpx 0; }
+
+/* 描边小胶囊，例如「立即入座 ›」 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 14rpx 44rpx;
+  border: 1px solid var(--accent);
+  border-radius: 999rpx;
+  font-family: var(--serif);
+  color: var(--title);
+  font-size: 30rpx;
+  letter-spacing: 6rpx;
+}
+.pill .arrow { margin-left: 8rpx; font-size: 34rpx; line-height: 1; letter-spacing: 0; }
+
+.swatch {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+/* 带孔的拼豆 */
+.bead {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 9rpx rgba(255, 249, 247, 0.75);
+}
+
+.tag { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 4rpx; }
+.tag.red { background: var(--red-soft); color: var(--red); }
+.tag.yellow { background: var(--yellow-soft); color: var(--yellow); }
+
+.empty { text-align: center; color: var(--muted); padding: 70rpx 0; font-family: var(--serif); letter-spacing: 2rpx; }
+
+/* 底部固定按钮栏 */
+.footer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 20rpx 40rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(251, 241, 240, 0.96);
+  border-top: 1px solid var(--line);
+  z-index: 20;
+}

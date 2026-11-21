@@ -1,0 +1,124 @@
+<view class="tabs">
+  <view class="tab {{tab === 'orders' ? 'on' : ''}}" data-tab="orders" bindtap="switchTab"><view class="tab-en">Orders</view>订单</view>
+  <view class="tab {{tab === 'inventory' ? 'on' : ''}}" data-tab="inventory" bindtap="switchTab">
+    <view class="tab-en">Inventory</view>库存
+    <text wx:if="{{redTotal}}" class="badge">{{redTotal}}</text>
+  </view>
+</view>
+
+<!-- ========== 订单 ========== -->
+<view wx:if="{{tab === 'orders'}}" class="container">
+  <scroll-view scroll-x class="chips" enable-flex>
+    <view
+      wx:for="{{seatFilters}}" wx:key="*this"
+      class="chip {{seatFilter === item ? 'on' : ''}}"
+      data-seat="{{item}}" bindtap="pickSeatFilter">
+      {{item === 0 ? '全部' : item + '号桌'}}
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{!orders.length}}" class="card empty">暂无订单</view>
+
+  <view class="card order" wx:for="{{orders}}" wx:key="id">
+    <image class="thumb" src="{{item.image}}" mode="aspectFill" data-url="{{item.image}}" bindtap="previewOrder" />
+    <view class="info">
+      <view class="row between">
+        <view class="seat-tag">{{item.seat}}号桌</view>
+        <view class="subtitle">{{item.timeText}}</view>
+      </view>
+      <view class="o-ironing">烫法：{{item.ironing.name}}</view>
+      <view class="subtitle">{{item.colors.length}} 种颜色 · {{item.total}} 颗 · {{item.cabinetId}}号柜</view>
+      <view class="mini-swatches">
+        <view wx:for="{{item.swatches}}" wx:for-item="hex" wx:key="index" class="mini" style="background:{{hex}}"></view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- ========== 库存 ========== -->
+<view wx:if="{{tab === 'inventory'}}" class="container" style="padding-bottom:160rpx">
+  <view wx:if="{{redTotal}}" class="alert-bar">共 {{redTotal}} 个色号少于 {{RED_LINE}} 颗，请及时补货</view>
+
+  <view class="cabs">
+    <view
+      wx:for="{{cabinets}}" wx:key="id"
+      class="cab {{currentCab === item.id ? 'on' : ''}}"
+      data-id="{{item.id}}" bindtap="pickCab">
+      <view class="cab-no">{{item.id}}号柜</view>
+      <view class="cab-flags">
+        <text wx:if="{{item.red}}" class="dot red">{{item.red}}</text>
+        <text wx:if="{{item.yellow}}" class="dot yellow">{{item.yellow}}</text>
+        <text wx:if="{{!item.red && !item.yellow}}" class="ok">充足</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card frame cur" wx:if="{{curSummary}}">
+    <view class="row between">
+      <view class="cur-title"><text class="script cur-en">No.{{currentCab}}</text> 号柜</view>
+      <view class="subtitle">剩余 {{curSummary.remainingText}} / {{curSummary.totalText}}</view>
+    </view>
+    <view class="filters">
+      <view class="filter {{filter === 'all' ? 'on' : ''}}" data-filter="all" bindtap="pickFilter">全部</view>
+      <view class="filter red {{filter === 'red' ? 'on' : ''}}" data-filter="red" bindtap="pickFilter">标红·低于{{RED_LINE}}（{{curSummary.red}}）</view>
+      <view class="filter yellow {{filter === 'yellow' ? 'on' : ''}}" data-filter="yellow" bindtap="pickFilter">标黄·低于{{YELLOW_LINE}}（{{curSummary.yellow}}）</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!colors.length}}" class="card empty">该筛选下没有色号</view>
+
+  <view class="grid">
+    <view
+      wx:for="{{colors}}" wx:key="code"
+      class="cell {{item.level}}"
+      data-code="{{item.code}}" data-count="{{item.count}}" bindtap="editColor">
+      <view class="swatch" style="background:{{item.hex}}"></view>
+      <view class="cell-code">{{item.code}}</view>
+      <view class="cell-count">{{item.count}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{USE_DEMO_DATA}}" class="demo-reset" bindtap="resetDemo">恢复测试数据</view>
+
+  <view class="footer">
+    <view class="btn" bindtap="openBatch">批量补豆 / 复原</view>
+  </view>
+</view>
+
+<!-- ========== 批量面板 ========== -->
+<view wx:if="{{showBatch}}" class="mask" bindtap="closeBatch" catchtouchmove="noop">
+  <view class="sheet" catchtap="noop">
+    <view class="row between">
+      <view class="sheet-title"><text class="script cur-en">Batch</text> 批量操作</view>
+      <view class="link" bindtap="toggleAllCabs">{{batchCabs.length === 8 ? '取消全选' : '全选柜子'}}</view>
+    </view>
+
+    <view class="label">选择柜子</view>
+    <view class="batch-cabs">
+      <view
+        wx:for="{{cabinets}}" wx:key="id"
+        class="bcab {{batchSel[item.id] ? 'on' : ''}}"
+        data-id="{{item.id}}" bindtap="toggleBatchCab">{{item.id}}</view>
+    </view>
+
+    <view class="label">操作</view>
+    <view class="seg">
+      <view class="seg-item {{batchAction === 'refill' ? 'on' : ''}}" data-v="refill" bindtap="pickBatchAction">补充豆子</view>
+      <view class="seg-item {{batchAction === 'reset' ? 'on' : ''}}" data-v="reset" bindtap="pickBatchAction">复原为 {{INITIAL_PER_COLOR}}</view>
+    </view>
+    <view wx:if="{{batchAction === 'refill'}}" class="amount row">
+      <text>每色补充</text>
+      <input class="amount-input" type="number" value="{{batchAmount}}" bindinput="onAmountInput" />
+      <text>颗</text>
+    </view>
+    <view wx:else class="subtitle hint">复原前请先把柜子里剩余的豆子取出，复原后每色记为 {{INITIAL_PER_COLOR}} 颗。</view>
+
+    <view class="label">范围</view>
+    <view class="seg">
+      <view class="seg-item {{batchScope === 'all' ? 'on' : ''}}" data-v="all" bindtap="pickBatchScope">所有颜色</view>
+      <view class="seg-item {{batchScope === 'warn' ? 'on' : ''}}" data-v="warn" bindtap="pickBatchScope">仅标红/标黄</view>
+    </view>
+
+    <view class="btn" style="margin-top:40rpx" bindtap="runBatch">执行</view>
+  </view>
+</view>

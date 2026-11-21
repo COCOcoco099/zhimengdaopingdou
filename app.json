@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/guest/seat/seat",
+    "pages/guest/history/history",
+    "pages/guest/ironing/ironing",
+    "pages/owner/owner"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FCF5F3",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "织梦岛",
+    "backgroundColor": "#FCF5F3"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
